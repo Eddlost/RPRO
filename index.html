@@ -53,6 +53,11 @@
   #harm img{display:block;width:100%;max-height:74vh;object-fit:contain;background:#fff;padding:1vh 1vw}
   #konec{align-items:center;text-align:center;pointer-events:none}
   #konec h2{font-size:clamp(40px,5.6vw,96px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.9)}
+  /* poděkování: video Země se pomalu rozplyne do mapy, text pak plynule vyjede (bez skoku) */
+  #konec.on{animation:none}
+  #konec.on h2{animation:konecIn 1.8s cubic-bezier(.2,.7,.2,1) .7s both}
+  @keyframes konecIn{from{opacity:0;transform:translateY(2.5vh) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+  .vid.pomalu{transition:opacity 1.4s ease}
   table{border-collapse:collapse;width:100%;font-size:clamp(14px,1.1vw,18px)}
   th,td{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--line)}
   th{color:var(--mut);font-weight:400}
@@ -74,9 +79,7 @@
 <section class="slide" id="intro"><div class="type" id="type"></div></section>
 
 <section class="slide" id="tym">
-  <div class="over">122RPRO Řízení stavebních procesů · ZS 2026/27 · tým 4</div>
   <h1>Příprava realizace hrubé stavby rodinného domu</h1>
-  <p class="lead">Typový dům ARKADA 4 na parc. č. 22/1 a 22/2, Nová Seninka. Vystupujeme jako menší realizační firma.</p>
   <div class="team">
     <div><b>Eduard Lošťák</b><span>vedoucí týmu, přípravář</span><small>harmonogram, subdodávky, kapacity, ekonomika</small></div>
     <div><b>David Otto Cikhart</b><span>stavbyvedoucí hrubé stavby</span><small>charakteristika domu, stavební procesy, technologie a mechanizace, výměry</small></div>
@@ -236,6 +239,7 @@ function show(n){
   n=Math.max(0,Math.min(steps.length-1,n));const fwd=n===cur+1,prev=steps[cur];cur=n;const st=steps[n];
   const onMap=st.typ!=='slide';
   document.querySelectorAll('.slide').forEach(e=>e.classList.remove('on'));
+  V.forEach(v=>v.classList.toggle('pomalu',!!st.konec));   // na konci pomalé rozplynutí posledního videa
   if(st.typ!=='klip'){hideVids();const d=dalsiKlip(n);if(d)prep(V[1-act],d)}
   S(onMap?'ov':st.id).classList.add('on');if(st.konec)S('konec').classList.add('on');
   S('zs').classList.toggle('on',!!st.zs);   // výkres ZS jen u kroků se zs:true
